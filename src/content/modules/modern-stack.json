@@ -1,0 +1,325 @@
+{
+  "id": "modern-stack",
+  "title": "モダンデータスタック",
+  "icon": "🌳",
+  "tier": "Modern Data Stack",
+  "description": "クラウド時代のデータ分析基盤を支えるDatabricks・Delta Lake・Snowflake・dbtの中核技術を学びます。レイクハウス、ストレージと計算の分離、ELTのT(変換)という現代的な設計思想を理解します。",
+  "steps": [
+    {
+      "id": "databricks",
+      "title": "Databricks（レイクハウス・Unity Catalog・ノートブック/ジョブ）",
+      "icon": "⚡",
+      "intro": "## Databricksとは\n\nDatabricksは、Apache Sparkの開発者が創業したクラウド型のデータ分析プラットフォームです。データレイクの柔軟性とデータウェアハウスの信頼性を統合した「**レイクハウス**」というアーキテクチャを提唱しています。\n\n## 主な構成要素\n\n- **ノートブック**: SQL・Python・Scala・Rを混在させて記述できる対話的な開発環境。\n- **クラスター/ジョブ**: Sparkクラスター上で処理を実行し、ジョブとしてスケジュール化できる。\n- **Unity Catalog**: テーブル・ファイル・MLモデルなどを横断して管理する統合ガバナンス層。アクセス権限やデータ系統(リネージ)を一元管理する。\n\n## レイクハウスの利点\n\n安価なオブジェクトストレージ(S3/ADLS等)にデータを置きながら、ACIDトランザクションや高速クエリを実現します。BIと機械学習を同じ基盤で扱える点が大きな特徴です。",
+      "quizBasic": [
+        {
+          "q": "Databricksが提唱するアーキテクチャは何と呼ばれますか?",
+          "options": ["データマート", "レイクハウス", "スタースキーマ", "OLTP"],
+          "answer": 1,
+          "explain": "Databricksはデータレイクとデータウェアハウスを統合した「レイクハウス」を提唱しています。"
+        },
+        {
+          "q": "Unity Catalogの役割として正しいものはどれですか?",
+          "options": ["ノートブックの自動生成", "テーブルやモデルを横断する統合ガバナンス", "クラスターの物理冷却", "SQLの自動翻訳"],
+          "answer": 1,
+          "explain": "Unity Catalogはデータ資産を横断してアクセス権限や系統を一元管理するガバナンス層です。"
+        },
+        {
+          "q": "Databricksの基盤となっている分散処理エンジンはどれですか?",
+          "options": ["Hadoop MapReduce", "Apache Spark", "PostgreSQL", "Redis"],
+          "answer": 1,
+          "explain": "Databricksの創業者はApache Sparkの開発者であり、Sparkが処理エンジンの中核です。"
+        }
+      ],
+      "deepDive": "## 実務でのDatabricks活用\n\n### メダリオンアーキテクチャ\n\nDatabricksの典型的な設計は**メダリオンアーキテクチャ**です。\n\n- **Bronze**: 生データをそのまま取り込む層。\n- **Silver**: クレンジング・結合した中間層。\n- **Gold**: 集計済みでBIや機械学習にすぐ使える層。\n\nこの段階的な精製により、再処理や監査が容易になります。\n\n### ノートブックとジョブ\n\n開発はノートブックで対話的に行い、本番では**ジョブ**としてスケジュール実行します。`%sql` `%python` のマジックコマンドで言語を切り替えられます。\n\n```python\ndf = spark.read.table(\"bronze.orders\")\ndf.filter(\"amount > 0\").write.mode(\"overwrite\").saveAsTable(\"silver.orders\")\n```\n\n### ベストプラクティス\n\n- クラスターは**オートスケール**と**自動終了**を設定し、コストを抑える。\n- Unity Catalogでカタログ→スキーマ→テーブルの3階層名前空間を統一する。\n- 開発はノートブックでも、本番ロジックはモジュール化してGit管理する。\n\n### 落とし穴\n\n大きすぎるクラスターを起動しっぱなしにすると課金が膨らみます。また、ノートブックにロジックを散らかすと再利用やテストが困難になるため、本番コードは関数化・パッケージ化すべきです。",
+      "quizAdvanced": [
+        {
+          "q": "メダリオンアーキテクチャの層の順序として正しいものはどれですか?",
+          "options": ["Gold→Silver→Bronze", "Bronze→Silver→Gold", "Silver→Gold→Bronze", "Bronze→Gold→Silver"],
+          "answer": 1,
+          "explain": "生データのBronze、クレンジングのSilver、集計済みのGoldという順に精製していきます。"
+        },
+        {
+          "q": "Databricksでコストを抑えるための適切な設定はどれですか?",
+          "options": ["クラスターを常時起動", "オートスケールと自動終了の設定", "最大サイズのクラスター固定", "ジョブの無効化"],
+          "answer": 1,
+          "explain": "オートスケールと一定時間後の自動終了を設定することで不要な課金を防げます。"
+        },
+        {
+          "q": "Silver層の主な役割として最も適切なものはどれですか?",
+          "options": ["生データの無加工保管", "クレンジング・結合した中間データの保持", "BI用の最終集計のみ", "クラスターの監視"],
+          "answer": 1,
+          "explain": "Silver層は生データをクレンジング・結合した整形済みの中間データを保持します。"
+        }
+      ],
+      "test": [
+        {
+          "q": "レイクハウスが目指す統合の対象として正しい組み合わせはどれですか?",
+          "options": ["OLTPとキャッシュ", "データレイクの柔軟性とDWHの信頼性", "メールとチャット", "GPUとCPU"],
+          "answer": 1,
+          "explain": "レイクハウスはデータレイクの柔軟性とデータウェアハウスの信頼性を統合します。"
+        },
+        {
+          "q": "Unity Catalogが提供する主な機能でないものはどれですか?",
+          "options": ["アクセス権限管理", "データ系統(リネージ)の追跡", "統合された名前空間", "物理サーバーの製造"],
+          "answer": 3,
+          "explain": "Unity Catalogは権限管理・リネージ・名前空間統合を担いますが、ハードウェア製造とは無関係です。"
+        },
+        {
+          "q": "Databricksのノートブックで言語を切り替えるマジックコマンドの例はどれですか?",
+          "options": ["#run", "%sql や %python", "@lang", "$switch"],
+          "answer": 1,
+          "explain": "`%sql` や `%python` といったマジックコマンドでセルごとに言語を切り替えられます。"
+        },
+        {
+          "q": "本番運用でノートブックロジックを扱う際のベストプラクティスはどれですか?",
+          "options": ["全ロジックをノートブックに散在させる", "関数化・パッケージ化してGit管理する", "コメントを禁止する", "手動コピペで複製する"],
+          "answer": 1,
+          "explain": "再利用性とテスト容易性のため、本番ロジックは関数化・パッケージ化してバージョン管理します。"
+        },
+        {
+          "q": "Gold層のデータの典型的な利用先として最も適切なものはどれですか?",
+          "options": ["生ログの一時退避", "BIダッシュボードや機械学習", "クラスターの設定保存", "ネットワーク監視"],
+          "answer": 1,
+          "explain": "Gold層は集計済みでBIや機械学習にすぐ利用できる最終層です。"
+        }
+      ]
+    },
+    {
+      "id": "delta-lake",
+      "title": "Delta Lake（ACID・Time Travel・スキーマ進化・MERGE）",
+      "icon": "🧊",
+      "intro": "## Delta Lakeとは\n\nDelta Lakeは、データレイク上のParquetファイルに**信頼性**を付与するオープンソースのストレージレイヤーです。通常のデータレイクには無い「トランザクション」の概念を持ち込みます。\n\n## 主な特徴\n\n- **ACIDトランザクション**: 複数の書き込みが同時に走っても、データが壊れない。\n- **Time Travel**: 過去のバージョンのデータを読み出せる(`VERSION AS OF` / `TIMESTAMP AS OF`)。\n- **スキーマ進化**: 列の追加などの変更に柔軟に対応できる。\n- **MERGE(UPSERT)**: 既存行の更新と新規行の挿入を1文で実行できる。\n\n## 仕組み\n\nDelta Lakeはデータ本体(Parquet)と、変更履歴を記録する**トランザクションログ(_delta_log)**で構成されます。このログにより、どの時点でも一貫した状態を再現できます。\n\n```sql\nSELECT * FROM sales VERSION AS OF 3;\n```",
+      "quizBasic": [
+        {
+          "q": "Delta Lakeがデータレイクに付与する主な価値はどれですか?",
+          "options": ["GPUの高速化", "ACIDトランザクションによる信頼性", "画像圧縮", "ネットワーク暗号化"],
+          "answer": 1,
+          "explain": "Delta LakeはデータレイクにACIDトランザクションをもたらし信頼性を高めます。"
+        },
+        {
+          "q": "過去のバージョンのデータを読み出す機能の名称はどれですか?",
+          "options": ["Time Travel", "Data Mart", "Sharding", "Replication"],
+          "answer": 0,
+          "explain": "Time Travelにより `VERSION AS OF` などで過去の状態を参照できます。"
+        },
+        {
+          "q": "Delta Lakeで変更履歴を記録する仕組みはどれですか?",
+          "options": ["インデックスファイル", "トランザクションログ(_delta_log)", "圧縮辞書", "キャッシュ層"],
+          "answer": 1,
+          "explain": "_delta_log というトランザクションログが全変更を記録し一貫性を保証します。"
+        }
+      ],
+      "deepDive": "## Delta Lakeの実務\n\n### MERGEによるUPSERT\n\nCDC(変更データキャプチャ)やディメンション更新で頻出するのがMERGEです。\n\n```sql\nMERGE INTO target AS t\nUSING updates AS s\nON t.id = s.id\nWHEN MATCHED THEN UPDATE SET t.amount = s.amount\nWHEN NOT MATCHED THEN INSERT (id, amount) VALUES (s.id, s.amount);\n```\n\n一致したら更新、なければ挿入という処理を原子的に実行できます。\n\n### Time Travelの活用\n\n誤った書き込みからの復旧や、特定時点での再現分析、監査に使えます。\n\n```sql\nRESTORE TABLE sales TO VERSION AS OF 5;\n```\n\n### スキーマ進化\n\n書き込み時に `mergeSchema` を有効にすると新しい列を自動追加できます。ただし無制限に許可すると意図しない列汚染を招くため、本番では慎重に運用します。\n\n### メンテナンス\n\n- **OPTIMIZE**: 小さなファイルを統合(コンパクション)してクエリを高速化。\n- **VACUUM**: 不要になった古いファイルを削除。ただし保持期間を短くしすぎるとTime Travelが効かなくなる。\n\n### 落とし穴\n\n大量の小ファイル(small files problem)は性能を著しく落とします。定期的なOPTIMIZEと、VACUUMの保持期間設定のバランスが重要です。",
+      "quizAdvanced": [
+        {
+          "q": "MERGE文の主な用途として最も適切なものはどれですか?",
+          "options": ["テーブルの削除", "更新と挿入を原子的に行うUPSERT", "インデックス作成", "権限付与"],
+          "answer": 1,
+          "explain": "MERGEは一致時の更新と非一致時の挿入を1文で原子的に実行するUPSERTです。"
+        },
+        {
+          "q": "小ファイル問題に対処するDelta Lakeのコマンドはどれですか?",
+          "options": ["VACUUM", "OPTIMIZE", "RESTORE", "DESCRIBE"],
+          "answer": 1,
+          "explain": "OPTIMIZEは小さなファイルを統合(コンパクション)して読み取り性能を改善します。"
+        },
+        {
+          "q": "VACUUMの保持期間を短くしすぎた場合の弊害はどれですか?",
+          "options": ["クエリが速くなりすぎる", "Time Travelで過去を参照できなくなる", "列が自動増殖する", "権限が消える"],
+          "answer": 1,
+          "explain": "古いファイルを削除しすぎると過去バージョンが失われTime Travelが機能しなくなります。"
+        }
+      ],
+      "test": [
+        {
+          "q": "Delta Lakeのデータ本体は通常どの形式で保存されますか?",
+          "options": ["CSV", "Parquet", "XML", "JSON Lines"],
+          "answer": 1,
+          "explain": "Delta Lakeはデータ本体をParquet形式で保存し、_delta_logで管理します。"
+        },
+        {
+          "q": "ACIDの「A(Atomicity)」が保証する内容として正しいものはどれですか?",
+          "options": ["処理が全て成功するか全て失敗するか", "GPU並列化", "暗号化の自動化", "圧縮率の最大化"],
+          "answer": 0,
+          "explain": "Atomicityは操作が全て反映されるか全く反映されないかを保証します。"
+        },
+        {
+          "q": "誤った書き込みからテーブルを過去状態に戻すコマンドはどれですか?",
+          "options": ["RESTORE TABLE ... TO VERSION AS OF", "DROP TABLE", "TRUNCATE", "REINDEX"],
+          "answer": 0,
+          "explain": "RESTORE TABLE ... TO VERSION AS OF で過去バージョンへ復元できます。"
+        },
+        {
+          "q": "スキーマ進化で新しい列を取り込む際に有効化するオプションはどれですか?",
+          "options": ["autoIndex", "mergeSchema", "fastScan", "lazyLoad"],
+          "answer": 1,
+          "explain": "書き込み時に mergeSchema を有効にすると新しい列が自動的に追加されます。"
+        },
+        {
+          "q": "Delta Lakeの主な価値を最もよく表しているものはどれですか?",
+          "options": ["データレイクにACIDと信頼性をもたらす", "ネットワーク速度を上げる", "GPUを増設する", "メールを送信する"],
+          "answer": 0,
+          "explain": "Delta Lakeはデータレイクにトランザクションと信頼性を付与する点が本質です。"
+        }
+      ]
+    },
+    {
+      "id": "snowflake",
+      "title": "Snowflake（クラウドDWH・仮想ウェアハウス・ストレージ/計算分離）",
+      "icon": "❄️",
+      "intro": "## Snowflakeとは\n\nSnowflakeは、クラウド専用に設計されたデータウェアハウス(DWH)です。インフラ管理が不要なフルマネージドサービスで、SQLで大規模分析を実行できます。\n\n## 最大の特徴: ストレージと計算の分離\n\n従来のDWHはストレージ(保存)とコンピュート(計算)が一体でしたが、Snowflakeはこれを**分離**しています。\n\n- **ストレージ層**: データを圧縮してクラウドストレージに保管。\n- **コンピュート層**: 「**仮想ウェアハウス**」が計算を担当。\n- **クラウドサービス層**: 認証・最適化・メタデータを管理。\n\n## 仮想ウェアハウス\n\n仮想ウェアハウスは独立した計算リソースで、用途ごとに複数起動できます。例えばBI用とETL用を分けることで、互いの負荷が干渉しません。サイズ(X-Small〜)を変えて性能を調整し、使った分だけ課金されます。",
+      "quizBasic": [
+        {
+          "q": "Snowflakeの最大の設計上の特徴はどれですか?",
+          "options": ["ストレージと計算の分離", "オンプレ専用設計", "NoSQL専用", "GPU必須"],
+          "answer": 0,
+          "explain": "Snowflakeはストレージとコンピュートを分離したアーキテクチャが最大の特徴です。"
+        },
+        {
+          "q": "Snowflakeで計算を担当するリソースの名称はどれですか?",
+          "options": ["仮想ウェアハウス", "データマート", "シャード", "ノード冷却器"],
+          "answer": 0,
+          "explain": "仮想ウェアハウス(Virtual Warehouse)が計算処理を担う独立したリソースです。"
+        },
+        {
+          "q": "Snowflakeのサービス形態として正しいものはどれですか?",
+          "options": ["インフラ管理が必要なオンプレ製品", "フルマネージドのクラウドDWH", "ローカルアプリ", "ブラウザ拡張機能"],
+          "answer": 1,
+          "explain": "Snowflakeはインフラ管理不要のフルマネージドなクラウドDWHです。"
+        }
+      ],
+      "deepDive": "## Snowflakeの実務\n\n### ストレージ/計算分離の恩恵\n\n分離アーキテクチャにより、**同じデータに複数のウェアハウスから同時アクセス**できます。BIチームの重いクエリがETLジョブを遅延させる、といった競合を避けられます。\n\n```sql\nCREATE WAREHOUSE bi_wh WITH WAREHOUSE_SIZE='MEDIUM' AUTO_SUSPEND=60 AUTO_RESUME=TRUE;\n```\n\n### コスト管理のベストプラクティス\n\n- **AUTO_SUSPEND**: アイドル時に自動停止し課金を止める(秒課金)。\n- **AUTO_RESUME**: クエリ到着時に自動再開。\n- ウェアハウスは「大きく短く」より、ワークロードに合ったサイズ選定が重要。\n\n### 便利な機能\n\n- **Time Travel**: 過去データの参照や誤削除からの復旧(標準1日、Enterpriseで最大90日)。\n- **Zero-Copy Clone**: 物理コピーせずテーブルやDBを瞬時に複製。検証環境作成に最適。\n- **Micro-partition**: データを自動分割しメタデータでプルーニング(枝刈り)し高速化。\n\n### 落とし穴\n\n大きすぎるウェアハウスを常時起動するとコストが急増します。また、巨大な単一クエリより、適切なクラスタリングキー設定でスキャン量を減らす方が効果的なことが多いです。",
+      "quizAdvanced": [
+        {
+          "q": "AUTO_SUSPEDの設定が役立つ主な理由はどれですか?",
+          "options": ["クエリ精度の向上", "アイドル時に自動停止して課金を抑える", "暗号強度の向上", "列数の増加"],
+          "answer": 1,
+          "explain": "AUTO_SUSPENDはアイドル時に仮想ウェアハウスを停止し、秒課金のコストを節約します。"
+        },
+        {
+          "q": "Zero-Copy Cloneの利点として正しいものはどれですか?",
+          "options": ["物理コピーせず瞬時に複製できる", "データを暗号化する", "ストレージを2倍消費する", "クエリを禁止する"],
+          "answer": 0,
+          "explain": "Zero-Copy Cloneは物理コピーを伴わずテーブルやDBを瞬時に複製でき、検証環境構築に便利です。"
+        },
+        {
+          "q": "BI用とETL用でウェアハウスを分ける主な狙いはどれですか?",
+          "options": ["ストレージ容量の節約", "ワークロード間の負荷干渉を避ける", "SQL構文の簡略化", "暗号化の無効化"],
+          "answer": 1,
+          "explain": "計算が分離されているため、用途ごとにウェアハウスを分けて負荷の競合を防げます。"
+        }
+      ],
+      "test": [
+        {
+          "q": "Snowflakeのアーキテクチャの三層構成に含まれないものはどれですか?",
+          "options": ["ストレージ層", "コンピュート層(仮想ウェアハウス)", "クラウドサービス層", "GPUレンダリング層"],
+          "answer": 3,
+          "explain": "Snowflakeはストレージ・コンピュート・クラウドサービスの三層で、GPUレンダリング層はありません。"
+        },
+        {
+          "q": "仮想ウェアハウスのサイズ変更がもたらす主な効果はどれですか?",
+          "options": ["保存データの暗号化", "計算性能とコストの調整", "テーブル数の上限変更", "ネットワーク帯域の固定"],
+          "answer": 1,
+          "explain": "サイズを変えると計算性能が変わり、それに応じて課金も変動します。"
+        },
+        {
+          "q": "Snowflakeのデータ高速化に寄与する仕組みはどれですか?",
+          "options": ["Micro-partitionによるプルーニング", "手動シャーディング必須", "全件常時メモリ展開", "GPU並列の手動設定"],
+          "answer": 0,
+          "explain": "Micro-partitionとメタデータによるプルーニングでスキャン量を減らし高速化します。"
+        },
+        {
+          "q": "ストレージと計算を分離する最大の利点はどれですか?",
+          "options": ["同一データへ複数ウェアハウスが独立アクセスできる", "SQLが不要になる", "データが自動削除される", "常に1ユーザーのみ利用可能"],
+          "answer": 0,
+          "explain": "分離により、複数の計算リソースが同じデータへ干渉なく同時アクセスできます。"
+        },
+        {
+          "q": "Snowflakeのコスト超過を招きやすい運用はどれですか?",
+          "options": ["AUTO_SUSPENDの活用", "大きなウェアハウスの常時起動", "適切なサイズ選定", "クラスタリングキー設定"],
+          "answer": 1,
+          "explain": "大きなウェアハウスを停止せず常時起動すると課金が急増します。"
+        }
+      ]
+    },
+    {
+      "id": "dbt",
+      "title": "dbt（Data Build Tool）（ELTのT・model/ref・test/documentation）",
+      "icon": "📈",
+      "intro": "## dbtとは\n\ndbt(Data Build Tool)は、データウェアハウス内での**データ変換(Transform)**に特化したツールです。ELT(Extract-Load-Transform)の「T」を担当し、アナリストがSQLだけでパイプラインを構築できます。\n\n## なぜELTのTなのか\n\n近年はSnowflakeやBigQueryのような強力なDWHが普及し、「先にデータを入れてから変換する(ELT)」のが主流です。dbtはこの変換ロジックをSQLで宣言的に管理します。\n\n## 主な概念\n\n- **model**: 1つのSQLファイル=1つのモデル(SELECT文)。実行するとテーブルやビューが作られる。\n- **ref()**: モデル間の依存関係を `{{ ref('stg_orders') }}` のように記述。dbtが実行順序(DAG)を自動解決する。\n- **test**: データ品質をチェック(NOT NULL、ユニーク等)。\n- **documentation**: モデルや列の説明を記述し、ドキュメントを自動生成。\n\n```sql\nSELECT * FROM {{ ref('stg_orders') }}\n```",
+      "quizBasic": [
+        {
+          "q": "dbtが担当するのはELTのどの部分ですか?",
+          "options": ["Extract(抽出)", "Load(読込)", "Transform(変換)", "Delete(削除)"],
+          "answer": 2,
+          "explain": "dbtはDWH内でのデータ変換(Transform)に特化したツールです。"
+        },
+        {
+          "q": "dbtのモデル(model)とは何ですか?",
+          "options": ["機械学習の重み", "1つのSELECT文を記述したSQLファイル", "GPUの設定", "ネットワーク構成"],
+          "answer": 1,
+          "explain": "modelは基本的に1つのSELECT文からなるSQLファイルで、実行でテーブルやビューが生成されます。"
+        },
+        {
+          "q": "モデル間の依存関係を記述するdbtの関数はどれですか?",
+          "options": ["ref()", "join()", "merge()", "vacuum()"],
+          "answer": 0,
+          "explain": "{{ ref('モデル名') }} で依存を記述すると、dbtが実行順序を自動解決します。"
+        }
+      ],
+      "deepDive": "## dbtの実務\n\n### SQL + Jinjaテンプレート\n\ndbtの強みは**SQLにJinjaテンプレート**を組み合わせられる点です。変数・ループ・条件分岐・マクロで反復を排除できます。\n\n```sql\n{% set statuses = ['paid', 'shipped'] %}\nSELECT\n  order_id,\n  {% for s in statuses %}\n  SUM(CASE WHEN status = '{{ s }}' THEN 1 ELSE 0 END) AS {{ s }}_count{% if not loop.last %},{% endif %}\n  {% endfor %}\nFROM {{ ref('stg_orders') }}\nGROUP BY order_id\n```\n\n### テストでデータ品質を担保\n\nschema.ymlに**標準テスト**(`unique`、`not_null`、`accepted_values`、`relationships`)を宣言できます。\n\n```yaml\nmodels:\n  - name: stg_orders\n    columns:\n      - name: order_id\n        tests: [unique, not_null]\n```\n\n`dbt test` でデータ品質を継続的に検証できます。\n\n### ベストプラクティス\n\n- **staging→intermediate→marts**の層構造でモデルを整理する。\n- ハードコードしたテーブル名ではなく必ず `ref()` / `source()` を使う(リネージが壊れないため)。\n- `dbt docs generate` で系統図(リネージグラフ)付きドキュメントを自動生成する。\n\n### 落とし穴\n\nref()を使わず直接テーブル名を書くと、DAGが正しく構築されず実行順序が壊れます。また、巨大な1モデルに詰め込まず、責務ごとに分割する方が保守しやすくなります。",
+      "quizAdvanced": [
+        {
+          "q": "dbtでSQLに動的なロジック(ループや変数)を組み込む仕組みはどれですか?",
+          "options": ["Jinjaテンプレート", "正規表現", "YAML演算", "GPUシェーダー"],
+          "answer": 0,
+          "explain": "dbtはSQLにJinjaテンプレートを組み合わせて変数・ループ・マクロを利用できます。"
+        },
+        {
+          "q": "dbtの標準テストに含まれないものはどれですか?",
+          "options": ["unique", "not_null", "accepted_values", "auto_encrypt"],
+          "answer": 3,
+          "explain": "unique・not_null・accepted_values・relationshipsが標準テストで、auto_encryptは存在しません。"
+        },
+        {
+          "q": "直接テーブル名を書かずref()を使うべき主な理由はどれですか?",
+          "options": ["SQLが短くなるから", "依存関係(DAG)とリネージが正しく構築されるから", "暗号化されるから", "課金が無料になるから"],
+          "answer": 1,
+          "explain": "ref()を使うことでdbtが依存関係を把握し、実行順序とリネージを正しく管理できます。"
+        }
+      ],
+      "test": [
+        {
+          "q": "ELTがETLより主流になった背景として正しいものはどれですか?",
+          "options": ["DWHの計算能力が向上し変換を後で行えるため", "ストレージが廃止されたため", "SQLが使えなくなったため", "GPUが必須化したため"],
+          "answer": 0,
+          "explain": "強力なクラウドDWHの普及により、ロード後に変換するELTが現実的になりました。"
+        },
+        {
+          "q": "dbtの推奨される層構造として正しいものはどれですか?",
+          "options": ["staging→intermediate→marts", "marts→staging→raw", "test→docs→model", "bronze→test→ref"],
+          "answer": 0,
+          "explain": "staging→intermediate→martsの順にモデルを整理するのが一般的なベストプラクティスです。"
+        },
+        {
+          "q": "dbt docs generateが生成するものとして正しいものはどれですか?",
+          "options": ["GPUドライバ", "リネージグラフ付きのドキュメント", "暗号鍵", "クラスター設定"],
+          "answer": 1,
+          "explain": "dbt docs generateはモデルの説明や系統図(リネージ)を含むドキュメントを自動生成します。"
+        },
+        {
+          "q": "relationshipsテストの主な役割はどれですか?",
+          "options": ["参照整合性(外部キー的な関係)の検証", "GPU温度の監視", "暗号化の実施", "クエリの自動翻訳"],
+          "answer": 0,
+          "explain": "relationshipsテストはあるカラムの値が別テーブルに存在するかという参照整合性を検証します。"
+        },
+        {
+          "q": "dbtでモデルを実行する際に依存順序を決めるのは何ですか?",
+          "options": ["手動で番号付け", "ref()から構築されるDAG", "ファイル名のアルファベット順", "ランダム"],
+          "answer": 1,
+          "explain": "ref()による依存関係からdbtがDAGを構築し、正しい実行順序を自動決定します。"
+        }
+      ]
+    }
+  ]
+}

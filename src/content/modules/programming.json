@@ -1,0 +1,325 @@
+{
+  "id": "programming",
+  "title": "プログラミングスキル",
+  "icon": "🌿",
+  "tier": "Programming Skills",
+  "description": "データエンジニアに不可欠なプログラミング基礎を学びます。Python・Java・シェルスクリプト・データ構造とアルゴリズムを通じて、データ処理と自動化の実装力を身につけます。",
+  "steps": [
+    {
+      "id": "python",
+      "title": "Python（データエンジニアの必須言語）",
+      "icon": "🐍",
+      "intro": "## Pythonとは\n\nPythonはデータエンジニアの**最も重要な言語**です。シンプルな文法と豊富なライブラリにより、データの取得・変換・保存を効率よく書けます。\n\n## 基本のデータ型\n\n- `int` / `float`: 数値\n- `str`: 文字列\n- `list`: 順序付きの集合\n- `dict`: キーと値のペア（連想配列）\n\n## 関数とファイル処理\n\n関数で処理をまとめ、ファイルやJSONを読み書きします。\n\n```python\nimport json\n\ndef load_users(path):\n    with open(path, encoding=\"utf-8\") as f:\n        return json.load(f)\n\nusers = load_users(\"users.json\")\nprint(len(users))\n```\n\n## pandas入門\n\n`pandas`は表形式データを扱う定番ライブラリです。\n\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"sales.csv\")\nprint(df.head())\n```\n\nまずは基本型と関数、ファイル/JSON処理、pandasの読み込みを押さえましょう。",
+      "quizBasic": [
+        {
+          "q": "キーと値のペアを保持するPythonのデータ型はどれですか？",
+          "options": ["list", "dict", "str", "int"],
+          "answer": 1,
+          "explain": "dictはキーと値のペアを保持する連想配列で、JSONとの相性も良いです。"
+        },
+        {
+          "q": "JSONファイルを読み込む標準的な関数はどれですか？",
+          "options": ["json.load", "json.write", "json.parse", "json.open"],
+          "answer": 0,
+          "explain": "ファイルオブジェクトからはjson.load、文字列からはjson.loadsを使います。"
+        },
+        {
+          "q": "CSVを表形式で読み込むpandasの関数はどれですか？",
+          "options": ["pd.open_csv", "pd.load_csv", "pd.read_csv", "pd.csv"],
+          "answer": 2,
+          "explain": "pd.read_csvでCSVをDataFrameとして読み込めます。"
+        }
+      ],
+      "deepDive": "## 実務でのPython活用\n\nデータエンジニアはPythonでETL（抽出・変換・ロード）を書きます。pandasを使えば集計やクレンジングを簡潔に表現できます。\n\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"sales.csv\")\n# 欠損値の除去と型変換\ndf = df.dropna(subset=[\"amount\"])\ndf[\"amount\"] = df[\"amount\"].astype(float)\n# 顧客ごとの合計\nresult = df.groupby(\"customer_id\")[\"amount\"].sum().reset_index()\nresult.to_csv(\"summary.csv\", index=False)\n```\n\n## ベストプラクティス\n\n- `with open(...)`を使い、ファイルを確実にクローズする\n- ファイルパスやパラメータはハードコードせず引数や設定にする\n- 大きなCSVは`chunksize`で分割読み込みしてメモリを節約する\n- 仮想環境（venv）と`requirements.txt`で依存を管理する\n\n## よくある落とし穴\n\n- **文字コード**: 日本語データは`encoding=\"utf-8\"`を明示しないと文字化けする\n- **連鎖代入の警告**: `df[df.a>0][\"b\"]=1`はSettingWithCopyWarningの原因。`.loc`を使う\n- **型の混在**: 数値列に文字列が混ざると集計でエラー。読み込み後に`astype`で揃える\n\nまずは小さなデータで動作確認し、徐々に本番データへ適用するのが安全です。",
+      "quizAdvanced": [
+        {
+          "q": "巨大なCSVをメモリを抑えて読む際に使うread_csvの引数はどれですか？",
+          "options": ["batch", "chunksize", "limit", "memory"],
+          "answer": 1,
+          "explain": "chunksizeを指定すると分割して読み込み、メモリ消費を抑えられます。"
+        },
+        {
+          "q": "顧客ごとの合計金額を求めるのに適したpandasの操作はどれですか？",
+          "options": ["sort_values", "groupby().sum()", "drop_duplicates", "merge"],
+          "answer": 1,
+          "explain": "groupbyでキー単位に集約し、sumで合計を計算します。"
+        },
+        {
+          "q": "SettingWithCopyWarningを避けるために推奨される書き方はどれですか？",
+          "options": [".locを使って代入する", "連鎖インデックスで代入する", "copyを禁止する", "型を無視する"],
+          "answer": 0,
+          "explain": "df.loc[条件, 列]=値のように.locで明示的に代入すると警告を避けられます。"
+        }
+      ],
+      "test": [
+        {
+          "q": "Pythonでファイルを安全に開閉するための推奨構文はどれですか？",
+          "options": ["with open(path) as f:", "open(path).read()", "file = path", "load(path)"],
+          "answer": 0,
+          "explain": "with構文を使うと処理後に自動でファイルがクローズされます。"
+        },
+        {
+          "q": "JSON文字列をPythonオブジェクトに変換する関数はどれですか？",
+          "options": ["json.dumps", "json.loads", "json.load", "json.write"],
+          "answer": 1,
+          "explain": "文字列からの変換はjson.loads、ファイルからはjson.loadを使います。"
+        },
+        {
+          "q": "pandasで表形式データを表す主要なオブジェクトはどれですか？",
+          "options": ["Array", "DataFrame", "Series列のみ", "Matrix"],
+          "answer": 1,
+          "explain": "DataFrameは行と列を持つ二次元の表形式データ構造です。"
+        },
+        {
+          "q": "日本語CSVの文字化けを防ぐために指定すべきものはどれですか？",
+          "options": ["sep=','", "encoding='utf-8'", "header=0", "index=False"],
+          "answer": 1,
+          "explain": "encodingを正しく指定することで日本語の文字化けを防げます。"
+        },
+        {
+          "q": "Pythonの依存関係を管理する一般的な方法はどれですか？",
+          "options": ["全てグローバルに入れる", "venvとrequirements.txt", "手動コピー", "依存を書かない"],
+          "answer": 1,
+          "explain": "仮想環境とrequirements.txtで再現性のある環境を構築できます。"
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java（任意：ビッグデータ基盤の言語）",
+      "icon": "☕",
+      "intro": "## Javaとは\n\nJavaは**JVM（Java仮想マシン）**上で動く静的型付け言語です。一度書けば多くの環境で動く移植性が特徴です。\n\n## なぜデータエンジニアが学ぶのか\n\nHadoop・Spark・Kafka・Flinkなど主要なビッグデータ基盤の多くがJVM言語（Java/Scala）で作られています。内部理解やカスタマイズに役立ちます。\n\n## 静的型付けとOOP\n\n変数には型を明示し、コンパイル時にエラーを検出できます。\n\n```java\npublic class User {\n    private String name;\n    private int age;\n\n    public User(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    public String getName() {\n        return name;\n    }\n}\n```\n\n## OOPの基本\n\n- **クラス**: データと振る舞いの設計図\n- **オブジェクト**: クラスの実体\n- **カプセル化**: フィールドをprivateにし、メソッド経由で操作\n\nまずは型・クラス・オブジェクトの関係を理解しましょう。",
+      "quizBasic": [
+        {
+          "q": "Javaのプログラムが動作する実行環境は何と呼ばれますか？",
+          "options": ["CLR", "JVM", "V8", "BEAM"],
+          "answer": 1,
+          "explain": "JVM（Java仮想マシン）上でJavaのバイトコードが実行されます。"
+        },
+        {
+          "q": "Javaの型付けの特徴として正しいのはどれですか？",
+          "options": ["動的型付け", "静的型付け", "型がない", "実行時のみ判定"],
+          "answer": 1,
+          "explain": "Javaは静的型付けで、コンパイル時に型の整合性を検査します。"
+        },
+        {
+          "q": "クラスのフィールドをprivateにして外部から直接アクセスさせない考え方はどれですか？",
+          "options": ["継承", "カプセル化", "多態性", "再帰"],
+          "answer": 1,
+          "explain": "カプセル化はデータを隠蔽し、メソッド経由で安全に操作する設計原則です。"
+        }
+      ],
+      "deepDive": "## ビッグデータ基盤とJVM\n\nSparkはScala（JVM言語）で書かれ、Kafkaやおおくのコネクタ、UDF（ユーザー定義関数）をJavaで実装できます。性能が必要な処理ではJVMの理解が武器になります。\n\n```java\nimport java.util.List;\nimport java.util.stream.Collectors;\n\npublic class Sum {\n    public static int total(List<Integer> nums) {\n        return nums.stream()\n                   .filter(n -> n > 0)\n                   .mapToInt(Integer::intValue)\n                   .sum();\n    }\n}\n```\n\n## ベストプラクティス\n\n- **不変オブジェクト**を活用し、並行処理での副作用を減らす\n- ストリームAPIで宣言的にデータ変換を書く\n- MavenやGradleで依存とビルドを管理する\n- 例外は握りつぶさず、適切にログ出力する\n\n## よくある落とし穴\n\n- **NullPointerException**: nullチェックやOptionalで防ぐ\n- **メモリとGC**: 大量データ処理ではヒープ設定とオブジェクト生成量に注意\n- **==とequals**: オブジェクトの内容比較は`equals`を使う。`==`は参照比較\n\nデータエンジニアにとってJavaは必須ではありませんが、基盤の内部を理解したい場合に強力です。",
+      "quizAdvanced": [
+        {
+          "q": "多くのビッグデータ基盤がJVM言語で書かれている理由として適切なのはどれですか？",
+          "options": ["移植性と成熟したエコシステム", "型がないから", "GUIが得意だから", "コンパイル不要だから"],
+          "answer": 0,
+          "explain": "JVMの移植性、性能、豊富なライブラリがビッグデータ基盤に適しています。"
+        },
+        {
+          "q": "Javaでオブジェクトの内容が等しいか比較する正しい方法はどれですか？",
+          "options": ["==演算子", "equalsメソッド", "compareTo必須", "is演算子"],
+          "answer": 1,
+          "explain": "==は参照比較なので、内容比較にはequalsメソッドを使います。"
+        },
+        {
+          "q": "nullによる例外を防ぐためにJavaで使える仕組みはどれですか？",
+          "options": ["Optional", "goto", "macro", "pointer"],
+          "answer": 0,
+          "explain": "Optionalで値の有無を明示し、NullPointerExceptionを避けられます。"
+        }
+      ],
+      "test": [
+        {
+          "q": "Javaのソースコードはまず何に変換されてからJVMで実行されますか？",
+          "options": ["機械語", "バイトコード", "アセンブリ", "JSON"],
+          "answer": 1,
+          "explain": "Javaはバイトコードにコンパイルされ、JVMがそれを実行します。"
+        },
+        {
+          "q": "クラスから生成された実体を何と呼びますか？",
+          "options": ["メソッド", "オブジェクト", "パッケージ", "インターフェース"],
+          "answer": 1,
+          "explain": "クラスは設計図で、その実体がオブジェクト（インスタンス）です。"
+        },
+        {
+          "q": "Sparkが主に実装されているJVM言語はどれですか？",
+          "options": ["Python", "Scala", "Ruby", "Go"],
+          "answer": 1,
+          "explain": "SparkはScalaで実装されており、Java/Python等から利用できます。"
+        },
+        {
+          "q": "Javaのビルドと依存管理に使われるツールはどれですか？",
+          "options": ["pip", "npm", "MavenやGradle", "cargo"],
+          "answer": 2,
+          "explain": "JavaプロジェクトではMavenやGradleが標準的に使われます。"
+        },
+        {
+          "q": "並行処理での副作用を減らすために推奨される設計はどれですか？",
+          "options": ["可変な共有状態を増やす", "不変オブジェクトの活用", "全てpublicにする", "例外を無視する"],
+          "answer": 1,
+          "explain": "不変オブジェクトは状態が変わらず、並行処理での安全性が高まります。"
+        }
+      ]
+    },
+    {
+      "id": "shell-scripting",
+      "title": "シェルスクリプト（自動化の道具）",
+      "icon": "⚙️",
+      "intro": "## シェルスクリプトとは\n\nシェルスクリプトは、ターミナルのコマンドをまとめて**自動実行**するためのプログラムです。データの転送・整形・定期実行に欠かせません。\n\n## 基本コマンドとパイプ\n\nコマンドの出力を`|`（パイプ）で次のコマンドへ渡せます。\n\n```bash\n# ログから ERROR を含む行を数える\ncat app.log | grep \"ERROR\" | wc -l\n```\n\n## 変数とループ\n\n```bash\n#!/bin/bash\nfor file in *.csv; do\n    echo \"処理中: $file\"\ndone\n```\n\n## cronで定期実行\n\ncronはスケジュール実行の仕組みです。\n\n```bash\n# 毎日午前3時にスクリプトを実行\n0 3 * * * /home/user/etl.sh\n```\n\nパイプで小さなコマンドを組み合わせ、cronで自動化するのが基本です。",
+      "quizBasic": [
+        {
+          "q": "あるコマンドの出力を別のコマンドの入力へ渡す記号はどれですか？",
+          "options": ["&", "|", "#", "@"],
+          "answer": 1,
+          "explain": "|（パイプ）はコマンドの標準出力を次のコマンドの標準入力に渡します。"
+        },
+        {
+          "q": "定期的にスクリプトを実行するための仕組みはどれですか？",
+          "options": ["cron", "grep", "echo", "chmod"],
+          "answer": 0,
+          "explain": "cronは指定したスケジュールでコマンドを自動実行します。"
+        },
+        {
+          "q": "ファイル内から特定の文字列を含む行を検索するコマンドはどれですか？",
+          "options": ["wc", "grep", "cd", "ls"],
+          "answer": 1,
+          "explain": "grepは指定パターンに一致する行を抽出します。"
+        }
+      ],
+      "deepDive": "## 実務でのシェルスクリプト\n\nデータエンジニアはファイル転送、バックアップ、ジョブの起動などをシェルで自動化します。堅牢なスクリプトを書くことが信頼性につながります。\n\n```bash\n#!/bin/bash\nset -euo pipefail\n\nSRC_DIR=\"/data/incoming\"\nLOG=\"/var/log/etl.log\"\n\nfor file in \"$SRC_DIR\"/*.csv; do\n    [ -e \"$file\" ] || continue\n    echo \"$(date) 取込開始: $file\" >> \"$LOG\"\n    python3 load.py \"$file\" >> \"$LOG\" 2>&1\ndone\n```\n\n## ベストプラクティス\n\n- 先頭に`set -euo pipefail`を置き、エラーや未定義変数で停止させる\n- 変数は`\"$var\"`のようにダブルクオートで囲む\n- 終了コードを確認し、失敗時に通知・リトライする\n- ログに日時を残し、トラブルを追跡しやすくする\n\n## よくある落とし穴\n\n- **スペースを含むパス**: クオート無しだと単語分割で壊れる\n- **cronの環境変数**: cronはPATHが最小限。コマンドは絶対パスで書く\n- **マッチ無しのワイルドカード**: `*.csv`が無いとパターンがそのまま渡る。存在チェックを入れる\n\n小さく作って手動で確認し、cronに登録する流れが安全です。",
+      "quizAdvanced": [
+        {
+          "q": "エラーや未定義変数でスクリプトを安全に停止させる設定はどれですか？",
+          "options": ["set -euo pipefail", "set -x only", "shopt -s nullglob のみ", "umask 022"],
+          "answer": 0,
+          "explain": "set -euo pipefailはエラー・未定義変数・パイプ失敗で停止し堅牢になります。"
+        },
+        {
+          "q": "cronでコマンドを書く際に推奨されることはどれですか？",
+          "options": ["相対パスを使う", "絶対パスを使う", "PATHに依存する", "エイリアスを使う"],
+          "answer": 1,
+          "explain": "cronのPATHは最小限なので、コマンドやスクリプトは絶対パスで指定します。"
+        },
+        {
+          "q": "スペースを含むファイルパスを安全に扱う方法はどれですか？",
+          "options": ["変数をダブルクオートで囲む", "クオートを外す", "空白を削除する", "全て大文字にする"],
+          "answer": 0,
+          "explain": "\"$var\"のように囲むと単語分割を防ぎ、空白入りパスでも安全です。"
+        }
+      ],
+      "test": [
+        {
+          "q": "シェルスクリプトの先頭に書く実行シェル指定（シバン）の例はどれですか？",
+          "options": ["#!/bin/bash", "// bash", "<bash>", "@bash"],
+          "answer": 0,
+          "explain": "#!/bin/bashはスクリプトを実行するインタプリタを指定するシバンです。"
+        },
+        {
+          "q": "行数を数えるコマンドはどれですか？",
+          "options": ["grep", "wc -l", "cd", "echo"],
+          "answer": 1,
+          "explain": "wc -lは入力の行数を数えて出力します。"
+        },
+        {
+          "q": "cron式 `0 3 * * *` の意味として正しいのはどれですか？",
+          "options": ["毎時3分", "毎日午前3時", "3日ごと", "3月のみ"],
+          "answer": 1,
+          "explain": "分0・時3で、毎日午前3時0分に実行を意味します。"
+        },
+        {
+          "q": "コマンドの標準エラー出力もログにまとめる記法はどれですか？",
+          "options": [">> log 2>&1", "| log", "& log", "< log"],
+          "answer": 0,
+          "explain": "2>&1で標準エラーを標準出力に統合し、ログへまとめて書き込めます。"
+        },
+        {
+          "q": "シェルスクリプトを自動化に使う主な利点はどれですか？",
+          "options": ["GUIが必要になる", "手作業を減らし再現性を高める", "型安全になる", "コンパイルが必要"],
+          "answer": 1,
+          "explain": "繰り返し作業を自動化し、ミスを減らして再現性を高められます。"
+        }
+      ]
+    },
+    {
+      "id": "dsa",
+      "title": "データ構造とアルゴリズム基礎",
+      "icon": "🔄",
+      "intro": "## なぜ重要か\n\n大量データを扱うデータエンジニアにとって、**適切なデータ構造の選択**は処理速度を大きく左右します。基礎を知ると効率的なコードが書けます。\n\n## 主要なデータ構造\n\n- **配列（list）**: 順序付きで、インデックスで高速アクセス\n- **連想配列（dict / hash map）**: キーで値を高速に取得\n- **集合（set）**: 重複なしの要素、所属判定が速い\n\n```python\n# 連想配列でカウント\ncounts = {}\nfor word in [\"a\", \"b\", \"a\"]:\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)  # {'a': 2, 'b': 1}\n```\n\n## 計算量（Big-O）\n\nデータ量nが増えたときの処理時間の増え方を表します。\n\n- `O(1)`: 一定（dictの参照）\n- `O(n)`: 比例（リストの全走査）\n- `O(n^2)`: 二重ループ\n\nまず配列・連想配列とBig-Oの感覚を身につけましょう。",
+      "quizBasic": [
+        {
+          "q": "キーを使って値を高速に取得できるデータ構造はどれですか？",
+          "options": ["配列", "連想配列（hash map）", "スタック", "キュー"],
+          "answer": 1,
+          "explain": "連想配列（dict）はキーによる平均O(1)の高速な値取得が可能です。"
+        },
+        {
+          "q": "重複を許さず、所属判定が速いデータ構造はどれですか？",
+          "options": ["set（集合）", "list", "tuple", "string"],
+          "answer": 0,
+          "explain": "setは重複を持たず、要素の存在確認を高速に行えます。"
+        },
+        {
+          "q": "Big-O記法が表すものはどれですか？",
+          "options": ["メモリ価格", "入力量に対する処理量の増え方", "コード行数", "ファイルサイズ"],
+          "answer": 1,
+          "explain": "Big-Oは入力サイズnの増加に対する計算量の増え方を表します。"
+        }
+      ],
+      "deepDive": "## 適切な構造で性能が変わる\n\n例えば「あるIDが存在するか」を何度も確認する処理を考えます。リストで線形探索するとO(n)ですが、集合（set）を使えばO(1)です。\n\n```python\n# 遅い: リストでの探索 O(n) を繰り返す → 全体 O(n*m)\nids = [1, 2, 3, ...]\nfor q in queries:\n    if q in ids:  # O(n)\n        ...\n\n# 速い: set に変換すると探索が O(1)\nid_set = set(ids)\nfor q in queries:\n    if q in id_set:  # O(1)\n        ...\n```\n\n## ベストプラクティス\n\n- 頻繁な存在確認には`set`や`dict`を使う\n- カウントには`dict`や`collections.Counter`を使う\n- ネストしたループはBig-Oが急増するので、辞書で結合（join）を高速化する\n\n## よくある落とし穴\n\n- **不要な二重ループ**: O(n^2)になり大規模データで破綻する\n- **大量データの全件メモリ展開**: ストリーミングや分割処理を検討する\n- **構造の誤選択**: 順序が不要なのにlistで探索し続けると遅い\n\n計算量を意識するだけで、同じ処理でも桁違いに速くなります。",
+      "quizAdvanced": [
+        {
+          "q": "ある値の存在確認を多数回行う場合、最も速い構造はどれですか？",
+          "options": ["set", "list", "二重リスト", "文字列連結"],
+          "answer": 0,
+          "explain": "setの所属判定は平均O(1)で、listのO(n)より高速です。"
+        },
+        {
+          "q": "二重ループによる総当たり処理の典型的な計算量はどれですか？",
+          "options": ["O(1)", "O(log n)", "O(n)", "O(n^2)"],
+          "answer": 3,
+          "explain": "ネストしたループは入力に対して二乗で増えるためO(n^2)になります。"
+        },
+        {
+          "q": "要素ごとの出現回数を数えるのに便利な標準ツールはどれですか？",
+          "options": ["collections.Counter", "random", "os.path", "math.sqrt"],
+          "answer": 0,
+          "explain": "collections.Counterはイテラブルから各要素の出現回数を簡単に数えます。"
+        }
+      ],
+      "test": [
+        {
+          "q": "インデックスを指定して要素へ高速にアクセスできる構造はどれですか？",
+          "options": ["配列（list）", "連結リストのみ", "ツリーのみ", "グラフ"],
+          "answer": 0,
+          "explain": "配列はインデックスによりO(1)で要素へアクセスできます。"
+        },
+        {
+          "q": "dictのキーによる平均的な参照計算量はどれですか？",
+          "options": ["O(1)", "O(n)", "O(n^2)", "O(log n)"],
+          "answer": 0,
+          "explain": "ハッシュにより、dictのキー参照は平均O(1)です。"
+        },
+        {
+          "q": "データ量が2倍でも処理時間がほぼ変わらない計算量はどれですか？",
+          "options": ["O(n)", "O(1)", "O(n^2)", "O(n log n)"],
+          "answer": 1,
+          "explain": "O(1)は入力サイズに依存せず一定時間で処理します。"
+        },
+        {
+          "q": "リストでの存在確認を集合に置き換える主な利点はどれですか？",
+          "options": ["メモリが必ず減る", "探索がO(n)からO(1)に近づく", "順序が保たれる", "重複が保持される"],
+          "answer": 1,
+          "explain": "setは所属判定が平均O(1)で、繰り返し探索が高速になります。"
+        },
+        {
+          "q": "大規模データで避けるべき実装はどれですか？",
+          "options": ["辞書での結合", "不要な二重ループ", "ストリーミング処理", "集合での重複排除"],
+          "answer": 1,
+          "explain": "不要な二重ループはO(n^2)となり、大規模データで性能が破綻します。"
+        }
+      ]
+    }
+  ]
+}
